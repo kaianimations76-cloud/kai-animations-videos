@@ -1,95 +1,168 @@
 {
- "note": "Ashes Ep1 Kling clip plan. One clip at a time (free account). kling-video-v4_5_preview, 5 s, 480p, 16:9, 20 credits each. status: todo | needs_still | queued | done. Start images live in ../ref/. Stills come from ElevenLabs flow TXeDWaSkWJRaKIRXhUkC (gemini-nano-banana-3, 16:9) with the listed reference node.",
+ "note": "Ashes Ep1 plan v2. OWNER RULE: use ONLY Kling (Kling 4.5 for video) or Higgsfield anime studio. Never use the old ref/ photos (room1, room2, vil, fire, s15) or any ElevenLabs images. Free Kling account: ONE job at a time. Video: kling-video-v4_5_preview, 5 s, 480p, 16:9, 20 credits. Step 1: make character sheets with Kling text_to_image (kling-image-v4_0, 16:9) and save them in kimg/. Step 2: for each clip, make its first frame with Kling image_to_image (kling-image-o1, character sheets as references) into kimg/sNN.png, then image_to_video. Step 3: stills (kind 'still') are Kling images only.",
  "style": "Modern shonen anime style, Jujutsu Kaisen inspired, sharp clean line art, dramatic cel shading. Smooth fluid anime motion, consistent character design, cinematic camera.",
  "clips": [
   {
    "shot": 1,
-   "status": "queued",
+   "status": "discard_old_photo",
    "gen": "AcCZhd5ka4YiNqoNSjeGGtt_DprMshlyxVDDFB60if2JEOtH6rqItUww0pohtwjY99i75CcQ",
-   "image": "room1.png",
+   "image": "kimg/s01.png",
    "prompt": "Slow push-in toward the old wooden table in a dark interview room at midnight. Heavy rain streams down the tall window behind, a desk lamp sways slightly and its light swings across the walls, lightning flickers once outside. The man in the black coat sits perfectly still, his face in shadow. The journalist breathes and blinks. Cold blue-grey light. Sound of rain and a ticking clock, no dialogue.",
-   "approved": null
+   "approved": null,
+   "kind": "clip",
+   "note": "first try used old photo room1; redo from a Kling frame",
+   "still": "Slow push-in toward the old wooden table in a dark interview room at midnight. Heavy rain streams down the tall window behind, a desk lamp sways slightly and its light swings across the walls, lightning flickers once outside. The man in the black coat sits perfectly still, his face in shadow. The journalist breathes and blinks. Cold blue-grey light"
   },
   {
    "shot": 44,
    "status": "todo",
-   "image": "fire.png",
+   "image": "kimg/s44.png",
    "prompt": "Slow pull-back. The wooden house burns violently at night, flames roar upward, a roof beam cracks and falls in a burst of sparks, a window bursts, embers and ash swirl through falling rain, the two boys stand still in the foreground. Violent orange and red firelight, black smoke, night storm. Sound of roaring fire and rain, no dialogue.",
-   "approved": null
+   "approved": null,
+   "kind": "clip",
+   "still": "Slow pull-back. The wooden house burns violently at night, flames roar upward, a roof beam cracks and falls in a burst of sparks, a window bursts, embers and ash swirl through falling rain, the two boys stand still in the foreground. Violent orange and red firelight, black smoke, night storm"
   },
   {
    "shot": 13,
    "status": "todo",
-   "image": "vil.png",
+   "image": "kimg/s13.png",
    "prompt": "Slow pan right across the small farming village at golden sunset. Wind ripples through the rice fields in waves, tree leaves sway, birds glide across the orange sky, smoke drifts from a chimney. Warm golden light, soft glow. Sound of wind, birds and a distant river, no dialogue.",
-   "approved": null
+   "approved": null,
+   "kind": "clip",
+   "still": "Slow pan right across the small farming village at golden sunset. Wind ripples through the rice fields in waves, tree leaves sway, birds glide across the orange sky, smoke drifts from a chimney. Warm golden light, soft glow"
   },
   {
    "shot": 15,
    "status": "todo",
-   "image": "s15.jpg",
+   "image": "kimg/s15.png",
    "prompt": "The two brothers sprint and laugh down the dirt path toward the river at golden sunset, the older boy glancing back with a grin, the younger boy reaching out, dust kicking up, rice swaying. Tracking camera. Sound of running feet and laughter, no dialogue.",
-   "approved": null
+   "approved": null,
+   "kind": "clip",
+   "still": "The two brothers sprint and laugh down the dirt path toward the river at golden sunset, the older boy glancing back with a grin, the younger boy reaching out, dust kicking up, rice swaying. Tracking camera"
   },
   {
    "shot": 24,
    "status": "todo",
-   "image": "room2.png",
+   "image": "kimg/s24.png",
    "prompt": "Static camera, gentle push-in. The family eats dinner together, the father laughs and reaches for his bowl, the mother smiles, the small boy grins and swings his feet, steam rises from the food, warm lamp light flickers softly. Sound of bowls and soft laughter, no dialogue.",
-   "approved": null
+   "approved": null,
+   "kind": "clip",
+   "still": "Static camera, gentle push-in. The family eats dinner together, the father laughs and reaches for his bowl, the mother smiles, the small boy grins and swings his feet, steam rises from the food, warm lamp light flickers softly"
   },
   {
    "shot": 45,
    "status": "todo",
-   "image": "fire.png",
+   "image": "kimg/s45.png",
    "prompt": "The older boy runs toward the burning door, a huge burning wooden beam crashes down in front of him in an explosion of sparks, he stumbles back with one arm up. Fast dramatic camera shake. Sound of a crash and roaring fire, no dialogue.",
-   "approved": null
+   "approved": null,
+   "kind": "clip",
+   "still": "The older boy runs toward the burning door, a huge burning wooden beam crashes down in front of him in an explosion of sparks, he stumbles back with one arm up. Fast dramatic camera shake"
   },
   {
    "shot": 3,
-   "status": "needs_still",
-   "ref_node": "cW0gkmXANaeOHP58Q5Ee",
-   "image": "s03.jpg",
+   "status": "todo",
+   "image": "kimg/s03.png",
    "still": "Close-up of the tired journalist's hand pressing the RECORD button on an old cassette tape recorder on a wooden table, a small red light, cold blue-grey light, rain shadows.",
    "prompt": "The hand presses the record button down with a click, the red light turns on, the tape reels start turning. Close-up, slight push-in. Sound of a mechanical click and tape whir, no dialogue.",
-   "approved": null
+   "approved": null,
+   "kind": "clip"
   },
   {
    "shot": 10,
-   "status": "needs_still",
-   "ref_node": "cW0gkmXANaeOHP58Q5Ee",
-   "image": "s10.jpg",
+   "status": "todo",
+   "image": "kimg/s10.png",
    "still": "The man in the long black coat with the high collar and messy black hair, face in shadow, seen from the side as he turns his head toward the rain-streaked window, lightning outside, cold blue light.",
    "prompt": "The man slowly turns his head toward the rain-streaked window, lightning flashes and briefly lights his jaw, rain runs down the glass. Slow push-in. Sound of rain and thunder, no dialogue.",
-   "approved": null
+   "approved": null,
+   "kind": "clip"
   },
   {
    "shot": 30,
-   "status": "needs_still",
-   "ref_node": "6lVhaJbnRI5p2xFQKkxT",
-   "image": "s30.jpg",
+   "status": "todo",
+   "image": "kimg/s30.png",
    "still": "Extreme close-up of a father's ink-stained hand pressing a small brass key on a frayed string into a boy's open palm, dim night light, warm lamp glow.",
    "prompt": "The father's hand gently closes the boy's fingers around the small brass key, the string sways, a soft glint of light on the brass. Extreme close-up, very slow push-in. Quiet, no dialogue.",
-   "approved": null
+   "approved": null,
+   "kind": "clip"
   },
   {
    "shot": 35,
-   "status": "needs_still",
-   "ref_node": "6lVhaJbnRI5p2xFQKkxT",
-   "image": "s35.jpg",
+   "status": "todo",
+   "image": "kimg/s35.png",
    "still": "Black military trucks with a silver eagle on the doors arriving in a small farming village at night in a heavy storm, headlights cutting through the rain, mud road, dark houses.",
    "prompt": "Headlights cut through the heavy rain as the black trucks roll into the village and stop, mud splashes, rain lashes sideways, lightning flickers. Low wide angle. Sound of engines and storm, no dialogue.",
-   "approved": null
+   "approved": null,
+   "kind": "clip"
   },
   {
    "shot": 52,
-   "status": "needs_still",
-   "ref_node": "6lVhaJbnRI5p2xFQKkxT",
-   "image": "s52.jpg",
+   "status": "todo",
+   "image": "kimg/s52.png",
    "still": "A nervous young soldier in an oversized helmet and a rain-soaked uniform holding a flashlight in a dark yard at night, a burning house glowing orange behind him, rain falling.",
    "prompt": "The young soldier sweeps his flashlight across the dark yard, the beam stops, his eyes widen, his hands tremble, then he slowly turns the light away. Rain and firelight. Sound of rain and fire, no dialogue.",
-   "approved": null
+   "approved": null,
+   "kind": "clip"
+  },
+  {
+   "shot": 1,
+   "kind": "clip",
+   "status": "todo",
+   "image": "kimg/s01.png",
+   "still": "A dark interview room at midnight, rain on a tall window, a swinging desk lamp, the journalist and the man in the black coat facing each other across an old wooden table with a cassette recorder.",
+   "prompt": "Slow push-in toward the old wooden table in a dark interview room at midnight. Heavy rain streams down the tall window behind, a desk lamp sways slightly and its light swings across the walls, lightning flickers once outside. The man in the black coat sits perfectly still, his face in shadow. The journalist breathes and blinks. Cold blue-grey light. Sound of rain and a ticking clock, no dialogue."
   }
  ],
- "review": "Each finished clip is sent to the owner for review. If he asks for a redo, set that clip back to status 'todo' (keep the old file as shotNN_v1.mp4) and add his note to the clip's prompt."
+ "review": "Each finished clip is sent to the owner for review. If he asks for a redo, set that clip back to status 'todo' (keep the old file as shotNN_v1.mp4) and add his note to the clip's prompt.",
+ "characters": {
+  "unknown_man": "a tall man in a long black coat with a high collar, messy black hair falling over his eyes, face hidden in deep shadow, only his jaw visible",
+  "interviewer": "a tired Japanese journalist in his mid-40s, short grey-streaked black hair, stubble, dark circles under his eyes, white shirt with rolled sleeves, grey vest, loose dark tie",
+  "ren": "a 12-year-old Japanese boy, spiky dark brown hair, sharp determined amber eyes, small scar on his left eyebrow, faded blue short-sleeve shirt, brown shorts",
+  "sora": "a 7-year-old Japanese boy, soft round face, fluffy light brown hair, big gentle brown eyes, oversized cream shirt, green shorts",
+  "daichi": "a Japanese man in his late 30s, short black hair, round glasses, kind tired eyes, beige work shirt with rolled sleeves",
+  "emi": "a Japanese woman in her mid-30s, long dark hair in a low ponytail, warm brown eyes, dark green apron over a light grey dress",
+  "commander": "a tall Japanese officer in his 50s, slicked-back grey hair, thin cold eyes, long black military coat with a silver eagle badge, black gloves",
+  "soldier": "a nervous 20-year-old conscript, thin face, wide frightened eyes, oversized dark green helmet, rain-soaked uniform, holding a flashlight"
+ },
+ "sheets": [
+  {
+   "name": "unknown_man",
+   "status": "todo",
+   "file": "kimg/char_unknown_man.png"
+  },
+  {
+   "name": "interviewer",
+   "status": "todo",
+   "file": "kimg/char_interviewer.png"
+  },
+  {
+   "name": "ren",
+   "status": "todo",
+   "file": "kimg/char_ren.png"
+  },
+  {
+   "name": "sora",
+   "status": "todo",
+   "file": "kimg/char_sora.png"
+  },
+  {
+   "name": "daichi",
+   "status": "todo",
+   "file": "kimg/char_daichi.png"
+  },
+  {
+   "name": "emi",
+   "status": "todo",
+   "file": "kimg/char_emi.png"
+  },
+  {
+   "name": "commander",
+   "status": "todo",
+   "file": "kimg/char_commander.png"
+  },
+  {
+   "name": "soldier",
+   "status": "todo",
+   "file": "kimg/char_soldier.png"
+  }
+ ]
 }
