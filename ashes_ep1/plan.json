@@ -136,8 +136,9 @@
   },
   {
    "name": "ren",
-   "status": "todo",
-   "file": "kimg/char_ren.png"
+   "status": "queued",
+   "file": "kimg/char_ren.png",
+   "gen": "Aaw-WojH-7aSZcr-e39LUVOcafKZKtwMWAKVoYzAt08FeEFz9syX8ccjAmcyzJLEDz0WJxk-"
   },
   {
    "name": "sora",
@@ -164,5 +165,15 @@
    "status": "todo",
    "file": "kimg/char_soldier.png"
   }
- ]
+ ],
+ "old_clip1": {
+  "status": "done",
+  "url_expires": "24h",
+  "kling_work": "ARz-cywN31LJbcyeZA1vcku47J0c9Tk5OEZXpQg06auImRueheHq_J-OCAnck3oejuI8BBbF",
+  "note": "made from old photo; backup only; host v15-kling.klingai.com blocked from the shell"
+ },
+ "costs": {
+  "image_kling_v4": 4,
+  "video_4_5_5s_480p": 20
+ }
 }
