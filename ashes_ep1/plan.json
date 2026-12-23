@@ -126,44 +126,59 @@
  "sheets": [
   {
    "name": "unknown_man",
-   "status": "todo",
-   "file": "kimg/char_unknown_man.png"
+   "status": "done",
+   "file": "kimg/char_unknown_man.png",
+   "kling_url": "https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/1557c1763cad78184f42d0053e36bf16_c2pa_2b56b99574c64969f76503ea.png?x-kcdn-pid=112372",
+   "url_expires": "about 2026-12-24 11:45 UTC (24 h); if expired and not saved in kimg/, regenerate (4 credits)"
   },
   {
    "name": "interviewer",
-   "status": "todo",
-   "file": "kimg/char_interviewer.png"
+   "status": "done",
+   "file": "kimg/char_interviewer.png",
+   "kling_url": "https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/cd8b76ee532e92a1ff68044f4b7f2df6_c2pa_2b15045fb9ffdc399c30200d.png?x-kcdn-pid=112372",
+   "url_expires": "about 2026-12-24 11:45 UTC (24 h); if expired and not saved in kimg/, regenerate (4 credits)"
   },
   {
    "name": "ren",
-   "status": "queued",
+   "status": "done",
    "file": "kimg/char_ren.png",
-   "gen": "Aaw-WojH-7aSZcr-e39LUVOcafKZKtwMWAKVoYzAt08FeEFz9syX8ccjAmcyzJLEDz0WJxk-"
+   "kling_url": "https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/ba8422b20ed8d89cfdf1bfaadb1b6f7f_c2pa_3f19c9cf8e394fbff4b711ab.png?x-kcdn-pid=112372",
+   "url_expires": "about 2026-12-24 11:45 UTC (24 h); if expired and not saved in kimg/, regenerate (4 credits)"
   },
   {
    "name": "sora",
-   "status": "todo",
-   "file": "kimg/char_sora.png"
+   "status": "done",
+   "file": "kimg/char_sora.png",
+   "kling_url": "https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/17b8f8ae9e6fe394739a688e540a0611_c2pa_758d672025204d6610fed0dd.png?x-kcdn-pid=112372",
+   "url_expires": "about 2026-12-24 11:45 UTC (24 h); if expired and not saved in kimg/, regenerate (4 credits)"
   },
   {
    "name": "daichi",
-   "status": "todo",
-   "file": "kimg/char_daichi.png"
+   "status": "done",
+   "file": "kimg/char_daichi.png",
+   "kling_url": "https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/c4ba3c9180ac054eef35953bffe8e0c8_c2pa_4ddd7b4a0c513f91c75e57bb.png?x-kcdn-pid=112372",
+   "url_expires": "about 2026-12-24 11:45 UTC (24 h); if expired and not saved in kimg/, regenerate (4 credits)"
   },
   {
    "name": "emi",
-   "status": "todo",
-   "file": "kimg/char_emi.png"
+   "status": "done",
+   "file": "kimg/char_emi.png",
+   "kling_url": "https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/4aa978b30f302d30ef42e25684eedfaf_c2pa_ec6a2aaeb22775ffb4391298.png?x-kcdn-pid=112372",
+   "url_expires": "about 2026-12-24 11:45 UTC (24 h); if expired and not saved in kimg/, regenerate (4 credits)"
   },
   {
    "name": "commander",
-   "status": "todo",
-   "file": "kimg/char_commander.png"
+   "status": "done",
+   "file": "kimg/char_commander.png",
+   "kling_url": "https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/dd21e3ba0c1d9abaa1fde1d793ea184c_c2pa_5b9854a7631a69c4e7172361.png?x-kcdn-pid=112372",
+   "url_expires": "about 2026-12-24 11:45 UTC (24 h); if expired and not saved in kimg/, regenerate (4 credits)"
   },
   {
    "name": "soldier",
-   "status": "todo",
-   "file": "kimg/char_soldier.png"
+   "status": "done",
+   "file": "kimg/char_soldier.png",
+   "kling_url": "https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/0cfc82e5438421bf4ef4be9bdcecab96_c2pa_efa2e3bfbc61eb8aad1de384.png?x-kcdn-pid=112372",
+   "url_expires": "about 2026-12-24 11:45 UTC (24 h); if expired and not saved in kimg/, regenerate (4 credits)"
   }
  ],
  "old_clip1": {
@@ -175,5 +190,6 @@
  "costs": {
   "image_kling_v4": 4,
   "video_4_5_5s_480p": 20
- }
+ },
+ "credits_left_2026_12_23": 14
 }
