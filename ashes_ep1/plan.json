@@ -1,0 +1,33 @@
+{
+ "note": "Ashes Ep1 Kling clip plan. One clip at a time (free account). kling-video-v4_5_preview, 5 s, 480p, 16:9, 20 credits each. status: todo | needs_still | queued | done. Start images live in ../ref/. Stills come from ElevenLabs flow TXeDWaSkWJRaKIRXhUkC (gemini-nano-banana-3, 16:9) with the listed reference node.",
+ "style": "Modern shonen anime style, Jujutsu Kaisen inspired, sharp clean line art, dramatic cel shading. Smooth fluid anime motion, consistent character design, cinematic camera.",
+ "clips": [
+  {"shot": 1, "status": "queued", "gen": "AcCZhd5ka4YiNqoNSjeGGtt_DprMshlyxVDDFB60if2JEOtH6rqItUww0pohtwjY99i75CcQ", "image": "room1.png",
+   "prompt": "Slow push-in toward the old wooden table in a dark interview room at midnight. Heavy rain streams down the tall window behind, a desk lamp sways slightly and its light swings across the walls, lightning flickers once outside. The man in the black coat sits perfectly still, his face in shadow. The journalist breathes and blinks. Cold blue-grey light. Sound of rain and a ticking clock, no dialogue."},
+  {"shot": 44, "status": "todo", "image": "fire.png",
+   "prompt": "Slow pull-back. The wooden house burns violently at night, flames roar upward, a roof beam cracks and falls in a burst of sparks, a window bursts, embers and ash swirl through falling rain, the two boys stand still in the foreground. Violent orange and red firelight, black smoke, night storm. Sound of roaring fire and rain, no dialogue."},
+  {"shot": 13, "status": "todo", "image": "vil.png",
+   "prompt": "Slow pan right across the small farming village at golden sunset. Wind ripples through the rice fields in waves, tree leaves sway, birds glide across the orange sky, smoke drifts from a chimney. Warm golden light, soft glow. Sound of wind, birds and a distant river, no dialogue."},
+  {"shot": 15, "status": "todo", "image": "s15.jpg",
+   "prompt": "The two brothers sprint and laugh down the dirt path toward the river at golden sunset, the older boy glancing back with a grin, the younger boy reaching out, dust kicking up, rice swaying. Tracking camera. Sound of running feet and laughter, no dialogue."},
+  {"shot": 24, "status": "todo", "image": "room2.png",
+   "prompt": "Static camera, gentle push-in. The family eats dinner together, the father laughs and reaches for his bowl, the mother smiles, the small boy grins and swings his feet, steam rises from the food, warm lamp light flickers softly. Sound of bowls and soft laughter, no dialogue."},
+  {"shot": 45, "status": "todo", "image": "fire.png",
+   "prompt": "The older boy runs toward the burning door, a huge burning wooden beam crashes down in front of him in an explosion of sparks, he stumbles back with one arm up. Fast dramatic camera shake. Sound of a crash and roaring fire, no dialogue."},
+  {"shot": 3, "status": "needs_still", "ref_node": "cW0gkmXANaeOHP58Q5Ee", "image": "s03.jpg",
+   "still": "Close-up of the tired journalist's hand pressing the RECORD button on an old cassette tape recorder on a wooden table, a small red light, cold blue-grey light, rain shadows.",
+   "prompt": "The hand presses the record button down with a click, the red light turns on, the tape reels start turning. Close-up, slight push-in. Sound of a mechanical click and tape whir, no dialogue."},
+  {"shot": 10, "status": "needs_still", "ref_node": "cW0gkmXANaeOHP58Q5Ee", "image": "s10.jpg",
+   "still": "The man in the long black coat with the high collar and messy black hair, face in shadow, seen from the side as he turns his head toward the rain-streaked window, lightning outside, cold blue light.",
+   "prompt": "The man slowly turns his head toward the rain-streaked window, lightning flashes and briefly lights his jaw, rain runs down the glass. Slow push-in. Sound of rain and thunder, no dialogue."},
+  {"shot": 30, "status": "needs_still", "ref_node": "6lVhaJbnRI5p2xFQKkxT", "image": "s30.jpg",
+   "still": "Extreme close-up of a father's ink-stained hand pressing a small brass key on a frayed string into a boy's open palm, dim night light, warm lamp glow.",
+   "prompt": "The father's hand gently closes the boy's fingers around the small brass key, the string sways, a soft glint of light on the brass. Extreme close-up, very slow push-in. Quiet, no dialogue."},
+  {"shot": 35, "status": "needs_still", "ref_node": "6lVhaJbnRI5p2xFQKkxT", "image": "s35.jpg",
+   "still": "Black military trucks with a silver eagle on the doors arriving in a small farming village at night in a heavy storm, headlights cutting through the rain, mud road, dark houses.",
+   "prompt": "Headlights cut through the heavy rain as the black trucks roll into the village and stop, mud splashes, rain lashes sideways, lightning flickers. Low wide angle. Sound of engines and storm, no dialogue."},
+  {"shot": 52, "status": "needs_still", "ref_node": "6lVhaJbnRI5p2xFQKkxT", "image": "s52.jpg",
+   "still": "A nervous young soldier in an oversized helmet and a rain-soaked uniform holding a flashlight in a dark yard at night, a burning house glowing orange behind him, rain falling.",
+   "prompt": "The young soldier sweeps his flashlight across the dark yard, the beam stops, his eyes widen, his hands tremble, then he slowly turns the light away. Rain and firelight. Sound of rain and fire, no dialogue."}
+ ]
+}
