@@ -20,7 +20,10 @@
    "prompt": "Slow pull-back. The wooden house burns violently at night, flames roar upward, a roof beam cracks and falls in a burst of sparks, a window bursts, embers and ash swirl through falling rain, the two boys stand still in the foreground. Violent orange and red firelight, black smoke, night storm. Sound of roaring fire and rain, no dialogue.",
    "approved": null,
    "kind": "clip",
-   "still": "Slow pull-back. The wooden house burns violently at night, flames roar upward, a roof beam cracks and falls in a burst of sparks, a window bursts, embers and ash swirl through falling rain, the two boys stand still in the foreground. Violent orange and red firelight, black smoke, night storm"
+   "still": "Slow pull-back. The wooden house burns violently at night, flames roar upward, a roof beam cracks and falls in a burst of sparks, a window bursts, embers and ash swirl through falling rain, the two boys stand still in the foreground. Violent orange and red firelight, black smoke, night storm",
+   "image_done": true,
+   "image_kling_url": "https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/fb714543bb1907b5123fb420495e5bfa_c2pa_830417a14e9750c4519fe06d.png?x-kcdn-pid=112372",
+   "note": "first frame done 2026-12-24 (kling-image-o1, 1k, 1 credit). Next: image_to_video from the raw URL of kimg/s44.png (20 credits)."
   },
   {
    "shot": 13,
@@ -197,7 +200,8 @@
  },
  "costs": {
   "image_kling_v4": 4,
-  "video_4_5_5s_480p": 20
+  "video_4_5_5s_480p": 20,
+  "image_o1_1k": 1
  },
- "credits_left_2026_12_23": 14
+ "credits_left_2026_12_24": 13
 }
