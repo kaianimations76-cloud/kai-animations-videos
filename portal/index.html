@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kai project portal</title>
+<meta name="claude:search" content="A project management portal for an animation studio. People add projects, team members and tasks, assign work, set due dates and move tasks across a kanban board from to do to done. Light blue header over a white four-column board, with list, projects and team views. Similar to Trello or Asana.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c171c);--ink:light-dark(#10222b,#e6f1f5);--soft:light-dark(#4d626c,#a0b4bd);--band:light-dark(#9fdcf2,#0e4559);--col:light-dark(#eaf6fb,#13242c);--card:light-dark(#fff,#1c323c);--line:light-dark(#b9d3dd,#36505c);--red:light-dark(#c42a18,#ff8875);--btn:light-dark(#10222b,#e6f1f5);--btnink:light-dark(#fff,#0c171c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+header,main{padding-inline:max(16px,calc((100vw - 1240px)/2))}
+header{background:var(--band);padding-top:24px}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.1;margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(32px,5vw,44px)}h2{font-size:22px}h3{font-size:18px}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+#sum{margin:6px 0 18px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:transparent;padding:8px 16px;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+.main{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.danger{color:var(--red);border-color:var(--red)}
+.link{border:0;padding:0 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav{display:flex;gap:4px}
+nav a{color:inherit;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:6px 6px 0 0;min-height:44px}
+nav a[aria-current]{background:var(--bg)}
+main{padding-block:18px 64px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.bar>*{flex:1 1 140px}.bar input{flex-grow:2}
+input,select,textarea{width:100%;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:16px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(236px,1fr));gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
+.col{background:var(--col);border-radius:8px;padding:12px;min-height:380px;scroll-snap-align:start}
+.col.over{outline:2px dashed var(--ink);outline-offset:-4px}
+.col h2{display:flex;justify-content:space-between;margin:2px 4px 12px;font-size:19px}
+.card{background:var(--card);border-radius:6px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px #10222b33}
+.card[draggable=true]{cursor:grab}
+.open{display:block;width:100%;text-align:start;border:0;padding:0;min-height:32px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.open:hover{text-decoration:underline}
+.meta{color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.late,.high{color:var(--red);font-weight:600}
+.card select{margin-top:8px;font-size:16px;background:var(--col);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:28px}
+.tile{background:var(--col);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tile p{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.tile .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 14px}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--ink)}
+.empty{background:var(--col);border-radius:8px;padding:clamp(28px,6vw,64px) 24px;text-align:center}
+.empty p{max-width:52ch;margin:10px auto 20px}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft)}
+dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:10px;padding:22px;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#0009}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+form label,fieldset{display:block;font-weight:600;font-size:15px}.wide{grid-column:1/-1}
+form label>*{margin-top:4px;font-weight:400}
+fieldset{border:1px solid var(--line);border-radius:6px;margin:0;padding:6px 12px}
+fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}fieldset input{width:20px;min-height:20px;margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}.foot .danger{margin-inline-end:auto}
+#err{color:var(--red);font-weight:600;margin:0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--btn);color:var(--btnink);border-radius:8px;padding:6px 16px;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px)}
+#note{background:var(--col);border-radius:8px;padding:12px 16px;margin:0 0 16px}
+@media(max-width:600px){.board{grid-template-columns:repeat(4,82vw)}nav a{padding-inline:12px}form{grid-template-columns:minmax(0,1fr)}
+.stack{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6em 1fr;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft)}}
+</style></head><body>
+<header>
+<div class="top"><h1>Kai project portal</h1><button class="main" id="add" hidden></button></div>
+<p id="sum">Loading…</p>
+<nav aria-label="Views"><a href="#tasks">Tasks</a><a href="#projects">Projects</a><a href="#team">Team</a></nav>
+</header>
+<main>
+<p id="note" role="status" hidden></p>
+<div class="bar" id="bar" hidden>
+<input id="q" type="search" placeholder="Search tasks" aria-label="Search tasks">
+<select id="fp" aria-label="Filter by project"></select>
+<select id="fm" aria-label="Filter by person"></select>
+<select id="lay" aria-label="Layout"><option value="board">Board</option><option value="list">List by due date</option></select>
+</div>
+<div id="view"></div>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><form id="form" novalidate></form></dialog>
+<div id="toast" role="status" hidden><span id="tmsg"></span><button class="link" id="undo">Undo</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),view=$('view'),dlg=$('dlg'),form=$('form');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const STATUS=[['todo','To do'],['doing','In progress'],['review','In review'],['done','Done']];
+const PRIO=[['normal','Normal'],['high','High'],['low','Low']];
+const PSTAT=[['active','Active'],['planning','Planning'],['hold','On hold'],['complete','Complete']];
+const label=(list,v)=>(list.find(x=>x[0]===v)||list[0])[1];
+const COLORS=['#e0452f','#1583ad','#e3a008','#8a4fc4','#d24d8c','#2f8f6b','#7a6a58','#3d5bd1'];
+const color=id=>COLORS[[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0)%COLORS.length];
+const KINDS=['projects','members','tasks'];
+const data={projects:[],members:[],tasks:[]},ready={};
+let store=null,writable=false,dead='',editing=null,dragging=null,undoFn=null,toastT;
+let filt={fp:'',fm:'',lay:'board'};
+try{Object.assign(filt,JSON.parse(localStorage.getItem('portal-filters')||'{}'))}catch{}
+
+/* ---------- storage: shared database when hosted, this browser when opened as a file ---------- */
+const hosted=db=>({
+  add:(k,d,id)=>{const r=id?db.doc(k+'/'+id):db.collection(k).doc();return r.set(d)},
+  update:(k,id,d)=>db.doc(k+'/'+id).update(d),
+  del:(k,id)=>db.doc(k+'/'+id).delete(),
+  watch(k,next,err){db.collection(k).onSnapshot(s=>next(s.docs.map(d=>({...d.data(),id:d.id})),s.metadata.fromCache),err)}
+});
+const local=()=>{
+  const KEY='kai-portal',subs={};
+  const read=()=>JSON.parse(localStorage.getItem(KEY)||'{}');
+  const emit=()=>{const a=read();for(const k in subs)subs[k](Object.entries(a[k]||{}).map(([id,d])=>({...d,id})),false)};
+  const change=async f=>{const a=read();f(a);localStorage.setItem(KEY,JSON.stringify(a));emit()};
+  addEventListener('storage',e=>{if(e.key===KEY)emit()});
+  return{
+    add:(k,d,id=Date.now().toString(36)+Math.random().toString(36).slice(2,8))=>change(a=>{(a[k]??={})[id]=d}),
+    update:(k,id,d)=>change(a=>{if(!a[k]?.[id])throw Error('gone');Object.assign(a[k][id],d)}),
+    del:(k,id)=>change(a=>{delete a[k]?.[id]}),
+    watch(k,next){subs[k]=next;emit()}
+  };
+};
+
+/* ---------- helpers ---------- */
+const find=(k,id)=>data[k].find(x=>x.id===id);
+const by=f=>(a,b)=>String(a[f]||'').localeCompare(String(b[f]||''));
+const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
+const date=s=>{const[y,m,d]=String(s).split('-').map(Number),x=new Date(y,m-1,d);return isNaN(x)?'':x.toLocaleDateString(undefined,{day:'numeric',month:'short',...(y!==new Date().getFullYear()&&{year:'numeric'})})};
+const late=t=>t.due&&t.status!=='done'&&t.due<today();
+const due=t=>t.due?`<span class="${late(t)?'late':''}">${late(t)?'Overdue ':'Due '}${esc(date(t.due))}</span>`:'';
+const count=(n,w,p)=>n+' '+(n===1?w:p||w+'s');
+const opts=(list,v)=>list.map(([a,b])=>`<option value="${esc(a)}"${a===(v??'')?' selected':''}>${esc(b)}</option>`).join('');
+const pname=t=>{const p=find('projects',t.project);return p?`<i class="dot" style="background:${color(p.id)}"></i>${esc(p.name)}`:'No project'};
+const mname=t=>esc(find('members',t.assignee)?.name||'Unassigned');
+const route=()=>['projects','team'].includes(location.hash.slice(1))?location.hash.slice(1):'tasks';
+const KIND={tasks:'tasks',projects:'projects',team:'members'};
+const NOUN={tasks:'task',projects:'project',members:'team member'};
+const why=e=>e?.code==='quota_exceeded'?'Storage is full. Delete some old items first.':e?.code==='invalid_argument'?"Couldn't save. The item may have been deleted, or you may have view-only access.":"Couldn't save. Check your connection and try again.";
+function toast(msg,undo){clearTimeout(toastT);$('tmsg').textContent=msg;undoFn=undo||null;$('undo').hidden=!undo;$('toast').hidden=false;toastT=setTimeout(()=>$('toast').hidden=true,undo?9000:5000)}
+
+/* ---------- views ---------- */
+function shown(){
+  const q=$('q').value.trim().toLowerCase();
+  return data.tasks.filter(t=>(!filt.fp||(filt.fp==='-'?!find('projects',t.project):t.project===filt.fp))
+    &&(!filt.fm||(filt.fm==='-'?!find('members',t.assignee):t.assignee===filt.fm))
+    &&(!q||[t.title,t.notes,find('projects',t.project)?.name,find('members',t.assignee)?.name].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||(b.priority==='high')-(a.priority==='high')||by('title')(a,b));
+}
+const pick=t=>`<select id="s-${esc(t.id)}" data-status="${esc(t.id)}" aria-label="Status of ${esc(t.title)}"${writable?'':' disabled'}>${opts(STATUS,t.status)}</select>`;
+const open=(k,x,n)=>`<button class="open" id="o-${esc(x.id)}" data-edit="${k}" data-id="${esc(x.id)}">${esc(n)}</button>`;
+const card=t=>`<article class="card" draggable="${writable}" data-task="${esc(t.id)}">${open('tasks',t,t.title)}
+<div class="meta">${pname(t)}</div><div class="meta">${[mname(t),due(t),t.priority==='high'?'<span class="high">High priority</span>':t.priority==='low'?'Low priority':''].filter(Boolean).join(' · ')}</div>${pick(t)}</article>`;
+const empty=(h,p,k)=>`<section class="empty"><h2>${h}</h2><p>${p}</p>${writable?`<button class="main" data-new="${k}">Add a ${NOUN[k]}</button>`:''}</section>`;
+function tasksView(){
+  if(!data.tasks.length)return data.projects.length?empty('No tasks yet','Add the first piece of work, give it to someone and set a due date. It will appear on the board here.','tasks')
+    :empty('Start with a project','Create a project, add the people working on it, then break the work into tasks.','projects');
+  const l=shown();
+  if(!l.length)return`<section class="empty"><h2>No matching tasks</h2><p>Nothing fits this search and these filters.</p><button id="clear" data-clear>Clear filters</button></section>`;
+  if(filt.lay==='list')return`<table class="stack"><thead><tr><th>Task<th>Project<th>Person<th>Due<th>Priority<th>Status</tr></thead><tbody>${l.map(t=>`<tr><td data-l="Task">${open('tasks',t,t.title)}</td><td data-l="Project"><span>${pname(t)}</span></td><td data-l="Person">${mname(t)}</td><td data-l="Due">${due(t)||'No date'}</td><td data-l="Priority">${label(PRIO,t.priority)}</td><td data-l="Status">${pick(t)}</td></tr>`).join('')}</tbody></table>`;
+  return`<div class="board" id="board" tabindex="0" aria-label="Task board">${STATUS.map(([s,n])=>{const c=l.filter(t=>(STATUS.some(x=>x[0]===t.status)?t.status:'todo')===s);return`<section class="col" data-col="${s}"><h2>${n}<span>${c.length}</span></h2>${c.map(card).join('')}</section>`}).join('')}</div>`;
+}
+function projectsView(){
+  if(!data.projects.length)return empty('No projects yet','A project holds its tasks, dates, client and the people working on it.','projects');
+  const order=PSTAT.map(x=>x[0]);
+  return`<div class="grid">${[...data.projects].sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)||by('name')(a,b)).map(p=>{
+    const ts=data.tasks.filter(t=>t.project===p.id),d=ts.filter(t=>t.status==='done').length,o=ts.filter(late).length;
+    const team=(p.team||[]).map(i=>find('members',i)?.name).filter(Boolean);
+    return`<article class="tile"><h2><i class="dot" style="background:${color(p.id)}"></i>${esc(p.name)}</h2>
+<p class="meta">${[label(PSTAT,p.status),esc(p.client),p.start?'Starts '+esc(date(p.start)):'',p.due?`<span class="${p.due<today()&&p.status!=='complete'?'late':''}">Due ${esc(date(p.due))}</span>`:''].filter(Boolean).join(' · ')}</p>
+${p.notes?`<p>${esc(p.notes)}</p>`:''}<p class="meta">${team.length?'Team: '+esc(team.join(', ')):'No team assigned'}</p>
+<div class="prog"><i style="width:${ts.length?d/ts.length*100:0}%"></i></div><p class="meta">${ts.length?`${d} of ${count(ts.length,'task')} done`:'No tasks yet'}${o?` · <span class="late">${o} overdue</span>`:''}</p>
+<div class="acts"><button class="link" data-show="fp" data-id="${esc(p.id)}">View tasks</button>${writable?`<button class="link" data-new="tasks" data-project="${esc(p.id)}">Add task</button>`:''}<button class="link" data-edit="projects" data-id="${esc(p.id)}">${writable?'Edit':'Details'}</button></div></article>`}).join('')}</div>`;
+}
+function teamView(){
+  if(!data.members.length)return empty('No one on the team yet','Add the people who do the work, so tasks and projects can be assigned to them.','members');
+  const groups=Object.groupBy?Object.groupBy(data.members,m=>m.group||''):data.members.reduce((a,m)=>((a[m.group||'']??=[]).push(m),a),{});
+  return Object.keys(groups).sort((a,b)=>!a-!b||a.localeCompare(b)).map(g=>`<h2 style="margin:0 0 12px">${esc(g)||'No team set'}</h2><div class="grid">${groups[g].sort(by('name')).map(m=>{
+    const ts=data.tasks.filter(t=>t.assignee===m.id&&t.status!=='done'),o=ts.filter(late).length,ps=data.projects.filter(p=>(p.team||[]).includes(m.id));
+    return`<article class="tile"><h3>${esc(m.name)}</h3><p class="meta">${[m.role,m.email].filter(Boolean).map(esc).join(' · ')||'No role set'}</p>
+<p>${count(ts.length,'open task')}${o?` · <span class="late">${o} overdue</span>`:''}</p>${ps.length?`<p class="meta">On ${esc(ps.map(p=>p.name).join(', '))}</p>`:''}
+<div class="acts"><button class="link" data-show="fm" data-id="${esc(m.id)}">View tasks</button><button class="link" data-edit="members" data-id="${esc(m.id)}">${writable?'Edit':'Details'}</button></div></article>`}).join('')}</div>`).join('');
+}
+function render(force){
+  const act=document.activeElement;
+  if(!force&&(dragging||(act?.dataset?.status)))return; // never rebuild a control in use
+  const r=route(),loaded=KINDS.every(k=>ready[k]);
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('add').hidden=!loaded||!writable;$('add').textContent='Add '+NOUN[KIND[r]];
+  $('bar').hidden=!loaded||r!=='tasks'||!data.tasks.length;
+  if(!loaded){$('sum').textContent=dead?'Data unavailable':'Loading…';view.innerHTML='';return}
+  const o=data.tasks.filter(t=>t.status!=='done');
+  $('sum').textContent=[count(data.projects.length,'project'),count(data.members.length,'person','people'),count(o.length,'open task')].join(', ')+(o.some(late)?`, ${o.filter(late).length} overdue`:'');
+  if(filt.fp&&filt.fp!=='-'&&!find('projects',filt.fp))filt.fp='';
+  if(filt.fm&&filt.fm!=='-'&&!find('members',filt.fm))filt.fm='';
+  const names=k=>[...data[k]].sort(by('name')).map(x=>[x.id,x.name]);
+  const fill=(id,h)=>{if($(id).dataset.h!==h){$(id).innerHTML=h;$(id).dataset.h=h}$(id).value=filt[id]};
+  fill('fp',opts([['','All projects'],...names('projects'),['-','No project']]));
+  fill('fm',opts([['','Everyone'],...names('members'),['-','Unassigned']]));
+  $('lay').value=filt.lay;
+  const x=$('board')?.scrollLeft||0,id=view.contains(act)&&act.id;
+  view.innerHTML=r==='projects'?projectsView():r==='team'?teamView():tasksView();
+  if($('board'))$('board').scrollLeft=x;
+  if(id)$(id)?.focus({preventScroll:true});
+}
+function setFilt(o){Object.assign(filt,o);try{localStorage.setItem('portal-filters',JSON.stringify(filt))}catch{}}
+
+/* ---------- add and edit ---------- */
+const FIELDS={
+  projects:()=>[['name','Project name','text',1],['client','Client','text'],['status','Status',PSTAT],['start','Start date','date'],['due','Due date','date'],['team','Team','team',1],['notes','Description','area',1]],
+  members:()=>[['name','Name','text',1],['role','Role','text'],['group','Team','group'],['email','Email','email',1]],
+  tasks:()=>[['title','Task','text',1],['project','Project',[['','No project'],...data.projects.map(p=>[p.id,p.name])]],['assignee','Assigned to',[['','Unassigned'],...data.members.map(m=>[m.id,m.name])]],['status','Status',STATUS],['priority','Priority',PRIO],['due','Due date','date'],['notes','Notes','area',1]]
+};
+function edit(kind,id,preset={}){
+  const item=id?find(kind,id):null;if(id&&!item)return;
+  editing={kind,id,item};const v={...item,...preset},dis=writable?'':' disabled';
+  $('dt').textContent=(item?(writable?'Edit ':''):'Add ')+NOUN[kind];
+  form.innerHTML=FIELDS[kind]().map(([f,l,t,w])=>{
+    const a=`id="f-${f}" name="${f}"${dis}`,c=w?' class="wide"':'';
+    if(t==='team')return`<fieldset${c}><legend>Team</legend>${data.members.length?[...data.members].sort(by('name')).map(m=>`<label><input type="checkbox" name="team" value="${esc(m.id)}"${(v.team||[]).includes(m.id)?' checked':''}${dis}>${esc(m.name)}</label>`).join(''):'<p class="meta">Add people in the Team view, then assign them here.</p>'}</fieldset>`;
+    return`<label${c}>${l}${Array.isArray(t)?`<select ${a}>${opts(t,v[f]??t[0][0])}</select>`:t==='area'?`<textarea ${a} rows="3" maxlength="4000">${esc(v[f])}</textarea>`
+      :t==='group'?`<input ${a} list="groups" maxlength="80" value="${esc(v[f])}" placeholder="Animation, Sound…"><datalist id="groups">${[...new Set(data.members.map(m=>m.group).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join('')}</datalist>`
+      :`<input ${a} type="${t}" maxlength="200" value="${esc(v[f])}">`}</label>`}).join('')
+    +`<p id="err" class="wide" role="alert"></p><div class="foot wide">${item&&writable?'<button type="button" class="danger" id="del">Delete</button>':''}<button type="button" id="cancel">${writable?'Cancel':'Close'}</button>${writable?`<button class="main" id="save">${item?'Save changes':'Add '+NOUN[kind]}</button>`:''}</div>`;
+  if(!dlg.open)dlg.showModal();
+  if(!item)form.elements[0].focus();
+}
+function values(){
+  const o={};for(const[f,,t]of FIELDS[editing.kind]())o[f]=t==='team'?[...form.querySelectorAll('[name=team]:checked')].map(e=>e.value):form.elements[f].value.trim();
+  return o;
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();if(!writable||$('save').disabled)return;
+  const{kind,id,item}=editing,v=values(),main=kind==='tasks'?'title':'name';
+  const bad=(f,m)=>{$('err').textContent=m;$('f-'+f).focus()};
+  if(!v[main])return bad(main,kind==='tasks'?'Enter what needs doing.':'Enter a name.');
+  for(const f of['start','due'])if($('f-'+f)?.validity.badInput)return bad(f,'Finish the date, or clear it.');
+  if(v.start&&v.due&&v.due<v.start)return bad('due','The due date is before the start date.');
+  if(v.email&&!$('f-email').validity.valid)return bad('email','Check the email address.');
+  $('save').disabled=true;$('err').textContent='';
+  try{
+    if(item){const c={};for(const f in v)if(JSON.stringify(v[f])!==JSON.stringify(item[f]??(Array.isArray(v[f])?[]:'')))c[f]=v[f];
+      if(Object.keys(c).length)await store.update(kind,id,c)}
+    else await store.add(kind,{...v,created:new Date().toISOString()});
+    dlg.close();toast(item?'Changes saved':`${NOUN[kind][0].toUpperCase()+NOUN[kind].slice(1)} added`);
+  }catch(x){if($('save'))$('save').disabled=false;if($('err'))$('err').textContent=why(x)}
+});
+async function remove(){
+  const{kind,id,item}=editing,b=$('del');
+  const kids=kind==='projects'?data.tasks.filter(t=>t.project===id):[];
+  if(kids.length&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Delete project and tasks';$('err').textContent=`This also deletes ${count(kids.length,'task')}. Press again to confirm.`;return}
+  b.disabled=true;
+  const all=[...kids.map(t=>['tasks',t]),[kind,find(kind,id)||item]],gone=[];
+  const undo=async()=>{try{for(const[k,{id,...d}]of gone)await store.add(k,d,id);toast('Restored')}catch(x){toast(why(x))}};
+  try{for(const x of all){await store.del(x[0],x[1].id);gone.push(x)}dlg.close();toast('Deleted',undo)}
+  catch(x){dlg.close();toast(gone.length?'Only some items were deleted.':why(x),gone.length?undo:null)}
+}
+async function move(id,status){
+  const t=find('tasks',id);if(!t||t.status===status)return render(true);
+  const old=t.status;
+  try{await store.update('tasks',id,{status});render(true);toast(`Moved to ${label(STATUS,status)}`,()=>store.update('tasks',id,{status:old}).catch(x=>toast(why(x))))}
+  catch(x){render(true);toast(why(x))}
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.id==='add')edit(KIND[route()],null,route()==='tasks'?{project:filt.fp==='-'?'':filt.fp,assignee:filt.fm==='-'?'':filt.fm}:{});
+  else if(d.new)edit(d.new,null,{project:d.project||''});
+  else if(d.edit)edit(d.edit,d.id);
+  else if(d.show){$('q').value='';setFilt({fp:'',fm:'',[d.show]:d.id});location.hash='tasks'}
+  else if('clear'in d){$('q').value='';setFilt({fp:'',fm:''});render(true)}
+  else if(b.id==='cancel')dlg.close();
+  else if(b.id==='del')remove();
+  else if(b.id==='undo'){$('toast').hidden=true;undoFn?.()}
+});
+$('q').addEventListener('input',()=>render(true));
+for(const i of['fp','fm','lay'])$(i).addEventListener('change',e=>{setFilt({[i]:e.target.value});render(true)});
+view.addEventListener('change',e=>{if(e.target.dataset.status)move(e.target.dataset.status,e.target.value)});
+view.addEventListener('focusout',e=>{if(e.target.dataset?.status)setTimeout(render)});
+view.addEventListener('dragstart',e=>{const c=e.target.closest?.('[data-task]');if(!c)return;dragging=c.dataset.task;e.dataTransfer.setData('text/plain',dragging);e.dataTransfer.effectAllowed='move'});
+view.addEventListener('dragover',e=>{const c=e.target.closest('.col');if(!dragging)return;view.querySelectorAll('.over').forEach(x=>x!==c&&x.classList.remove('over'));if(c){e.preventDefault();c.classList.add('over')}});
+view.addEventListener('drop',e=>{const c=e.target.closest('.col'),id=dragging;if(!c||!id)return;e.preventDefault();dragging=null;move(id,c.dataset.col)});
+view.addEventListener('dragend',()=>{dragging=null;render(true)});
+dlg.addEventListener('close',()=>{editing=null;form.innerHTML=''});
+addEventListener('hashchange',()=>render(true));
+
+/* ---------- start ---------- */
+function note(m){$('note').textContent=m;$('note').hidden=!m}
+async function start(saved){
+  render();
+  const slow=setTimeout(()=>{if(!dead)note('Still trying to reach the saved data. What you see may be missing or out of date.')},10000);
+  if(window.claude?.use){
+    const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db){clearTimeout(slow);dead='x';note('Sign in to Claude to see and add projects, people and tasks.');return render()}
+    store=hosted(db);
+    let can=null;try{can=await user?.can('data.write')}catch{}
+    writable=can!==false;if(!writable)viewOnly=true;
+  }else{store=local();writable=true}
+  const fresh={};
+  for(const k of KINDS)store.watch(k,(rows,cached)=>{
+    data[k]=rows;
+    if(!cached)fresh[k]=true;
+    if(rows.length||!cached)ready[k]=true;
+    if(KINDS.every(x=>fresh[x])&&!dead){clearTimeout(slow);note(viewOnly?'You have view-only access. Ask the owner for Contributor access to make changes.':'')}
+    const was=saved&&KINDS.every(x=>ready[x]);
+    render();
+    if(was){const s=saved;saved=null;if(s.kind&&!dlg.open){edit(s.kind,s.id,s.v)}}
+  },()=>{clearTimeout(slow);dead='x';writable=false;note('The connection to the saved data was lost. Reopen the page to carry on.');render()});
+}
+let viewOnly=false;
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>editing&&writable?{kind:editing.kind,id:editing.id,v:values()}:{});
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
