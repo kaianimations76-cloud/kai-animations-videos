@@ -1,0 +1,124 @@
+{
+ "title": "Kaizen vs Axurre - Episode 1",
+ "style": "Modern shonen anime style, sharp clean line art, dramatic cel shading, cinematic lighting, rainy neon city rooftop at night, adult characters.",
+ "model": "Kling 4.5 (Higgsfield)",
+ "resolution": "480p",
+ "aspect": "9:16",
+ "duration": 5,
+ "refs": {
+  "kaizen": "5574eced-a822-40e5-8afb-8a074ab69f14",
+  "axurre": "fb1bd7b2-496a-4b9f-acca-c59ff14fe353"
+ },
+ "refs_note": "Higgsfield media ids of the owner's character crops; check which is which with find_assets_by_id before first use and fix this map if swapped.",
+ "clips": [
+  {
+   "n": 1,
+   "prompt": "Wide establishing shot of a rainy neon city at night, camera slowly pushes toward a rooftop where two silhouettes stand far apart.",
+   "refs": [],
+   "status": "todo",
+   "file": "kaizen_ep1/clips/shot01_1080.mp4"
+  },
+  {
+   "n": 2,
+   "prompt": "Kaizen (adult man, messy pure black hair, all-black long coat, black carbon katana whose blade glows red; only the blade glows, his hair and coat stay pure black) stands on the rooftop in the rain, calm, hand resting on the hilt of his sheathed katana, slow push in on his face.",
+   "refs": [
+    "kaizen"
+   ],
+   "status": "todo",
+   "file": "kaizen_ep1/clips/shot02_1080.mp4"
+  },
+  {
+   "n": 3,
+   "prompt": "Axurre (adult man, white hair, light grey hooded jacket, two small blades strapped on his back that glow blue) faces him across the rooftop, smirks, reaches back and draws the two small blades from his back, both blades light up blue.",
+   "refs": [
+    "axurre"
+   ],
+   "status": "todo",
+   "file": "kaizen_ep1/clips/shot03_1080.mp4"
+  },
+  {
+   "n": 4,
+   "prompt": "Close-up: Kaizen (adult man, messy pure black hair, all-black long coat, black carbon katana whose blade glows red; only the blade glows, his hair and coat stay pure black) slowly draws the black carbon katana from its sheath, the blade ignites red, rain sizzles on it.",
+   "refs": [
+    "kaizen"
+   ],
+   "status": "todo",
+   "file": "kaizen_ep1/clips/shot04_1080.mp4"
+  },
+  {
+   "n": 5,
+   "prompt": "Both fighters dash at each other across the wet rooftop, splashing puddles, low wide angle.",
+   "refs": [
+    "kaizen",
+    "axurre"
+   ],
+   "status": "todo",
+   "file": "kaizen_ep1/clips/shot05_1080.mp4"
+  },
+  {
+   "n": 6,
+   "prompt": "The red katana and the two blue blades clash in the centre, a burst of red and blue sparks, slow motion rain.",
+   "refs": [
+    "kaizen",
+    "axurre"
+   ],
+   "status": "todo",
+   "file": "kaizen_ep1/clips/shot06_1080.mp4"
+  },
+  {
+   "n": 7,
+   "prompt": "Fast exchange of strikes, Axurre (adult man, white hair, light grey hooded jacket, two small blades strapped on his back that glow blue) spins and attacks with both blades, Kaizen (adult man, messy pure black hair, all-black long coat, black carbon katana whose blade glows red; only the blade glows, his hair and coat stay pure black) parries each hit, sparks flying.",
+   "refs": [
+    "kaizen",
+    "axurre"
+   ],
+   "status": "todo",
+   "file": "kaizen_ep1/clips/shot07_1080.mp4"
+  },
+  {
+   "n": 8,
+   "prompt": "Kaizen (adult man, messy pure black hair, all-black long coat, black carbon katana whose blade glows red; only the blade glows, his hair and coat stay pure black) slides back on the wet roof, crouches low, the red blade glowing brighter, his eyes narrow.",
+   "refs": [
+    "kaizen"
+   ],
+   "status": "todo",
+   "file": "kaizen_ep1/clips/shot08_1080.mp4"
+  },
+  {
+   "n": 9,
+   "prompt": "Axurre (adult man, white hair, light grey hooded jacket, two small blades strapped on his back that glow blue) leaps high into the air above the rooftop and comes down with both blue blades, blue light trails.",
+   "refs": [
+    "axurre"
+   ],
+   "status": "todo",
+   "file": "kaizen_ep1/clips/shot09_1080.mp4"
+  },
+  {
+   "n": 10,
+   "prompt": "Kaizen (adult man, messy pure black hair, all-black long coat, black carbon katana whose blade glows red; only the blade glows, his hair and coat stay pure black) swings upward, a huge red slash meets the falling blue strike, shockwave blows the rain sideways.",
+   "refs": [
+    "kaizen",
+    "axurre"
+   ],
+   "status": "todo",
+   "file": "kaizen_ep1/clips/shot10_1080.mp4"
+  },
+  {
+   "n": 11,
+   "prompt": "Both fighters freeze mid-clash, blades locked, then a third figure lands between them: a mysterious adult woman (long dark hair, dark cloak), catching both blades with her bare hands.",
+   "refs": [
+    "kaizen",
+    "axurre"
+   ],
+   "status": "todo",
+   "file": "kaizen_ep1/clips/shot11_1080.mp4"
+  },
+  {
+   "n": 12,
+   "prompt": "Close-up of a mysterious adult woman (long dark hair, dark cloak) looking up with a calm smile, rain dripping, the red and blue glow reflecting in her eyes. Slow push in.",
+   "refs": [],
+   "status": "todo",
+   "file": "kaizen_ep1/clips/shot12_1080.mp4"
+  }
+ ]
+}
