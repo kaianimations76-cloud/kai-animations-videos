@@ -296,6 +296,12 @@
       "credits": 0,
       "made": 0,
       "note": "No free credits; refs are uploads, find_assets_by_id cannot check them (map left as is)."
+    },
+    {
+      "date": "2026-12-29",
+      "credits": 0,
+      "made": 0,
+      "note": "No credits and no Kling 4.5 free gens (only a cameo free gen, not usable)."
     }
   ]
 }
